@@ -24,3 +24,8 @@ df['target'] = df['churn'].apply(lambda x: 1 if x == 'Yes' else 0)
 features = ['senior_citizen', 'tenure', 'monthly_charges', 'total_charges', 'gender', 'internet_service', 'contract']
 X = pd.get_dummies(df[features], drop_first=True)
 y = df['target']
+
+# Split dataset into training (80%) and testing (20%) sets
+X_train, X_test, y_train, y_test, id_train, id_test = train_test_split(
+    X, y, df['customer_id'], test_size=0.2, random_state=42
+)
