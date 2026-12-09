@@ -16,3 +16,9 @@ df = df.rename(columns={
     'TotalCharges': 'total_charges',
     'Churn': 'churn'
 })
+
+# Select only the required columns
+columns_to_keep = [
+    'customer_id', 'gender', 'senior_citizen', 'tenure', 
+    'internet_service', 'contract', 'monthly_charges', 'total_charges', 'churn'
+]
