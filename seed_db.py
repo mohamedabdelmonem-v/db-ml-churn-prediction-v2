@@ -23,3 +23,6 @@ columns_to_keep = [
     'internet_service', 'contract', 'monthly_charges', 'total_charges', 'churn'
 ]
 df = df[columns_to_keep]
+
+# Clean total_charges column by converting non-numeric spaces to 0.0
+df['total_charges'] = pd.to_numeric(df['total_charges'], errors='coerce').fillna(0.0)
