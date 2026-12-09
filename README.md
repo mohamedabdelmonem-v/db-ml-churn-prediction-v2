@@ -21,9 +21,9 @@ Stores core demographic, service subscription, and billing records for 7,043 tel
 
 | Column Name | Data Type | Constraints | Description |
 | :--- | :--- | :--- | :--- |
-| `customer_id` | `VARCHAR(20)` | `PRIMARY KEY | Unique alphanumeric subscriber identifier |
+| `customer_id` | `VARCHAR(20)` | `PRIMARY KEY` | Unique alphanumeric subscriber identifier |
 | `gender` | `VARCHAR(10)` | | Subscriber gender (`Male` / `Female`) |
-| `senior_citizen` | `INT` | | Senior citizen flag (`1'½ = Yes, `0` = No) |
+| `senior_citizen` | `INT` | | Senior citizen flag (`1` = Yes, `0` = No) |
 | `tenure` | `INT` | | Number of months with the company |
 | `internet_service` | `VARCHAR(30)` | | Internet plan (`DSL`, `Fiber optic`, `No`) |
 | `contract` | `VARCHAR(30)` | Indexed (`B-Tree`) | Billing term (`Month-to-month`, `One year`, `Two year`) |
@@ -36,8 +36,8 @@ Persists model inference outputs and timestamps for 1,409 evaluated test subscri
 
 | Column Name | Data Type | Constraints | Description |
 | :--- | :--- | :--- | :--- |
-| `prediction_id` | `SERIALP | `PRIMARY KEY` | Auto-incrementing unique prediction ID  |
-| `customer_id` | `VARCHAR(20)` | `FOREIGN KEY -> `customers(customer_id)` | Enforces referential integrity |
+| `prediction_id` | `SERIALP` | `PRIMARY KEY` | Auto-incrementing unique prediction ID  |
+| `customer_id` | `VARCHAR(20)` | `FOREIGN KEY` -> `customers(customer_id)` | Enforces referential integrity |
 | `predicted_churn` | `VARCHAR(5)` | | Binary model prediction (`Yes` / `No`) |
 | `churn_probability` | `FLOAT` | | Predicted churn probability (`0.0000` into `1.0000`) |
 | `prediction_date` | `TIMESTAMP` | `DEFAULT CURRENT_TIMESTAMP` | Timestamp of inference insertion |
@@ -66,6 +66,7 @@ The baseline **Random Forest Classifier** (100 estimators, `random_state=42`) wa
 | **Logistic Regression** | **80.91%** | **67.35%** | 52.97% | 59.30% |
 
 * **Query Latency:** Verified via PostgreSQL `EXPLAIN ANALYZE` at **6.84 ms** (`0.0068 s`) for the dashboard's `DISTINCT ON` + `INNER JOIN` query.
+![EXPLAIN ANALYZE](docs/explain_analyze.png)
 
 ---
 
@@ -77,15 +78,16 @@ The baseline **Random Forest Classifier** (100 estimators, `random_state=42`) wa
 
 ## Project Structure
 
-* `docs/architecture_diagram.png` â€” Three-tier system architecture diagram
-* `docs/er_diagram.png` â€” PostgreSQL Entity-Relationship diagram
-* `docs/dashboard_screenshot.png` â€” Live Streamlit dashboard preview
-* `schema.sql` â€” PostgreSQL DDL tables and B-Tree indexes
-* `seed_db.py` â€” One-time ETL script to clean and load Kaggle CSV into PostgreSQL
-* `ml_pipeline.py` â€” Reads from PostgreSQL, trains Random Forest, writes predictions back
-* `app.py` â€” Streamlit analytics dashboard querying joined tables
-* `requirements.txt` â€” Python dependencies
-* `README.md` â€” Project documentation
+* `docs/architecture_diagram.png` - Three-tier system architecture diagram
+* `docs/er_diagram.png` - PostgreSQL Entity-Relationship diagram
+* `docs/dashboard_screenshot.png` - Live Streamlit dashboard preview
+* `docs/explain_analyze.png`
+* `schema.sql` - PostgreSQL DDL tables and B-Tree indexes
+* `seed_db.py` - One-time ETL script to clean and load Kaggle CSV into PostgreSQL
+* `ml_pipeline.py` - Reads from PostgreSQL, trains Random Forest, writes predictions back
+* `app.py` - Streamlit analytics dashboard querying joined tables
+* `requirements.txt` - Python dependencies
+* `README.md` - Project documentation
 
 ---
 
