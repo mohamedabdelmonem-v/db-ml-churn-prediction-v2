@@ -26,3 +26,7 @@ df = df[columns_to_keep]
 
 # Clean total_charges column by converting non-numeric spaces to 0.0
 df['total_charges'] = pd.to_numeric(df['total_charges'], errors='coerce').fillna(0.0)
+
+# Connect to PostgreSQL and insert records into the customers table
+engine = create_engine('postgresql+psycopg://postgres:YOUR_PASSWORD@localhost:5432/churn_db')
+df.to_sql('customers', engine, if_exists='append', index=False)
