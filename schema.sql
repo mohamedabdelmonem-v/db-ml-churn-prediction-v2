@@ -22,3 +22,5 @@ CREATE TABLE churn_predictions (
 
 -- Create an index on the contract column to optimize query performance
 CREATE INDEX idx_customer_contract ON customers(contract);
+
+CREATE INDEX idx_pred_customer ON churn_predictions(customer_id, prediction_date DESC);
