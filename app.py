@@ -24,3 +24,9 @@ ORDER BY churn_probability DESC;
 """
 
 df_results = pd.read_sql(query, engine)
+
+# Display key metrics
+col1, col2, col3 = st.columns(3)
+col1.metric("Total Evaluated Customers", len(df_results))
+col2.metric("High-Risk Churn Predictions", len(df_results[df_results['predicted_churn'] == 'Yes']))
+col3.metric("Average Churn Probability", f"{df_results['churn_probability'].mean():.2%}")
