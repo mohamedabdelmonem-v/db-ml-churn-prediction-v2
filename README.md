@@ -86,6 +86,7 @@ The baseline **Random Forest Classifier** (100 estimators, `random_state=42`) wa
 * `seed_db.py` - One-time ETL script to clean and load Kaggle CSV into PostgreSQL
 * `ml_pipeline.py` - Reads from PostgreSQL, trains Random Forest, writes predictions back
 * `app.py` - Streamlit analytics dashboard querying joined tables
+* `compare_models.py` - model comparison
 * `requirements.txt` - Python dependencies
 * `README.md` - Project documentation
 
