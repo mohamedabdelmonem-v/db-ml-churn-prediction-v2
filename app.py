@@ -12,3 +12,7 @@ engine = create_engine('postgresql+psycopg://postgres:YOUR_PASSWORD@localhost:54
 # Execute SQL JOIN query to combine customer details with ML predictions
 query = """
 SELECT * FROM (
+ SELECT DISTINCT ON (c.customer_id)
+           c.customer_id, c.contract, c.internet_service, c.tenure,
+           c.monthly_charges, c.churn AS actual_churn,
+           p.predicted_churn, p.churn_probability, p.prediction_date
