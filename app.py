@@ -22,3 +22,5 @@ SELECT * FROM (
 ) t
 ORDER BY churn_probability DESC;
 """
+
+df_results = pd.read_sql(query, engine)
