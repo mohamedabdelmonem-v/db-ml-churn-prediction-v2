@@ -30,3 +30,7 @@ col1, col2, col3 = st.columns(3)
 col1.metric("Total Evaluated Customers", len(df_results))
 col2.metric("High-Risk Churn Predictions", len(df_results[df_results['predicted_churn'] == 'Yes']))
 col3.metric("Average Churn Probability", f"{df_results['churn_probability'].mean():.2%}")
+
+# Display data table
+st.subheader("Prediction Results Retrieved from PostgreSQL")
+st.dataframe(df_results, use_container_width=True)
