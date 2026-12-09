@@ -30,3 +30,5 @@ df['total_charges'] = pd.to_numeric(df['total_charges'], errors='coerce').fillna
 # Connect to PostgreSQL and insert records into the customers table
 engine = create_engine('postgresql+psycopg://postgres:YOUR_PASSWORD@localhost:5432/churn_db')
 df.to_sql('customers', engine, if_exists='append', index=False)
+
+print(f"Successfully seeded {len(df)} customer records into PostgreSQL.")
