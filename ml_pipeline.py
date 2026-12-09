@@ -1,0 +1,17 @@
+import pandas as pd
+from sqlalchemy import create_engine
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, classification_report
+
+# 1. Establish connection to PostgreSQL database
+engine = create_engine('postgresql+psycopg://postgres:YOUR_PASSWORD@localhost:5432/churn_db')
+
+# 2. Retrieve data directly via SQL query (no CSV usage)
+query = """
+SELECT customer_id, gender, senior_citizen, tenure, 
+       internet_service, contract, monthly_charges, total_charges, churn 
+FROM customers;
+"""
+df = pd.read_sql(query, engine)
+print(f"Successfully retrieved {len(df)} records from PostgreSQL.")
