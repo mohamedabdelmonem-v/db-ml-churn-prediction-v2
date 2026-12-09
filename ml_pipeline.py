@@ -53,5 +53,5 @@ results_df = pd.DataFrame({
     'churn_probability': probabilities.round(4)
 })
 
-results_df.to_sql('churn_predictions', engine, if_exists='append', index=False)
+results_df.to_sql('churn_predictions', engine, if_exists='replace', index=False)
 print(f"Successfully inserted {len(results_df)} prediction records back into PostgreSQL.")
