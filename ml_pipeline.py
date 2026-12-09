@@ -15,3 +15,7 @@ FROM customers;
 """
 df = pd.read_sql(query, engine)
 print(f"Successfully retrieved {len(df)} records from PostgreSQL.")
+
+# 3. Data Preprocessing
+df['total_charges'] = pd.to_numeric(df['total_charges'], errors='coerce').fillna(0.0)
+df['target'] = df['churn'].apply(lambda x: 1 if x == 'Yes' else 0)
