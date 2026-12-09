@@ -8,7 +8,6 @@ predicts churn, and the predictions are written back to the database.
 - `seed_db.py` - one-time import of the Kaggle dataset
 - `ml_pipeline.py` - read, train, evaluate, write predictions back
 - `app.py` - Streamlit dashboard (latest prediction per customer)
-- `compare_models.py` - model comparison
 
 ## Setup
 1. Create a database named `churn_db` and run `schema.sql` in it.
