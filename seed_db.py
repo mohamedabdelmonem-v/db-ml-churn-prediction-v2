@@ -9,3 +9,10 @@ df = df.rename(columns={
     'customerID': 'customer_id',
     'gender': 'gender',
     'SeniorCitizen': 'senior_citizen',
+    'tenure': 'tenure',
+    'InternetService': 'internet_service',
+    'Contract': 'contract',
+    'MonthlyCharges': 'monthly_charges',
+    'TotalCharges': 'total_charges',
+    'Churn': 'churn'
+})
