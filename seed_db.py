@@ -3,3 +3,9 @@ from sqlalchemy import create_engine
 
 # Load raw dataset from CSV for initial database population
 df = pd.read_csv('WA_Fn-UseC_-Telco-Customer-Churn.csv')
+
+# Rename columns to match the PostgreSQL table schema
+df = df.rename(columns={
+    'customerID': 'customer_id',
+    'gender': 'gender',
+    'SeniorCitizen': 'senior_citizen',
