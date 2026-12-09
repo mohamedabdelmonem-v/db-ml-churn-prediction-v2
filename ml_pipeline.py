@@ -29,3 +29,29 @@ y = df['target']
 X_train, X_test, y_train, y_test, id_train, id_test = train_test_split(
     X, y, df['customer_id'], test_size=0.2, random_state=42
 )
+
+# 4. Initialize and train the Random Forest Classifier
+model = RandomForestClassifier(n_estimators=100, random_state=42)
+model.fit(X_train, y_train)
+
+# 5. Evaluate model performance on test data
+predictions = model.predict(X_test)
+probabilities = model.predict_proba(X_test)[:, 1]
+
+print("\n--- Model Evaluation Metrics ---")
+print(f"Accuracy : {accuracy_score(y_test, predictions):.4f}")
+print(f"Precision: {precision_score(y_test, predictions):.4f}")
+print(f"Recall   : {recall_score(y_test, predictions):.4f}")
+print(f"F1-Score : {f1_score(y_test, predictions):.4f}")
+print("\nDetailed Classification Report:")
+print(classification_report(y_test, predictions))
+
+# 6. Prepare prediction results and write back to PostgreSQL
+results_df = pd.DataFrame({
+    'customer_id': id_test,
+    'predicted_churn': ['Yes' if p == 1 else 'No' for p in predictions],
+    'churn_probability': probabilities.round(4)
+})
+
+results_df.to_sql('churn_predictions', engine, if_exists='append', index=False)
+print(f"Successfully inserted {len(results_df)} prediction records back into PostgreSQL.")
