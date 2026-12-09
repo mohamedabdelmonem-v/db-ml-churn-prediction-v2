@@ -16,3 +16,9 @@ SELECT * FROM (
            c.customer_id, c.contract, c.internet_service, c.tenure,
            c.monthly_charges, c.churn AS actual_churn,
            p.predicted_churn, p.churn_probability, p.prediction_date
+        FROM customers c
+    JOIN churn_predictions p ON c.customer_id = p.customer_id
+    ORDER BY c.customer_id, p.prediction_date DESC
+) t
+ORDER BY churn_probability DESC;
+"""
